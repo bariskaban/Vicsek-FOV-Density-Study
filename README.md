@@ -84,7 +84,7 @@ Figure [fig4_metric.png](fig4_metric.png) illustrates the steepness metric itsel
 ## Repository Structure
 
 ```
-Vicsek-Fov-Density/
+Vicsek-Fov-Density-Study/
 │
 ├── vicsek_core.py           # Headless, vectorised NumPy Vicsek model with FOV cone (run_sim)
 ├── sweep.py                 # Full factorial sweep -> results.csv
@@ -102,7 +102,6 @@ Vicsek-Fov-Density/
 │
 ├── images/                  # Sprite images for the demo, from github.com/m-rots/violet-starter-kit (not our work)
 ├── pyproject.toml           # Project metadata and dependencies
-├── agent.jpynb
 └── uv.lock                  # Locked dependency versions
 ```
 
@@ -110,7 +109,7 @@ Vicsek-Fov-Density/
 
 The project targets Python 3.13+ and uses [uv](https://docs.astral.sh/uv/) for environment and dependency management. Dependencies (declared in [pyproject.toml](pyproject.toml)) are NumPy, pandas, SciPy, statsmodels, matplotlib, and violet-simulator.
 
-Run each script from inside the `violet-starter-kit/` directory; the scripts read and write CSV and PNG files using relative paths.
+Run each script from the repository root; the scripts read and write CSV and PNG files using relative paths.
 
 Reproduce the full study end to end:
 
@@ -149,6 +148,10 @@ uv run flocking_demo.py
 ## Authors
 
 Baris Kaban, Goktug Yildirim, Murat Gundogan, Danila Popusoi
+
+## License
+
+The code is released under the [MIT License](LICENSE). The sprite images in `images/` come from the [Violet starter kit](https://github.com/m-rots/violet-starter-kit) and are not covered by this license.
 
 ## Citation
 
