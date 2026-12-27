@@ -74,8 +74,8 @@ A two-way ANOVA is run with alpha and N as categorical factors, with the primary
 Field of view and density interact to determine where the transition occurs (eta_c) but not how sharply it occurs (k).
 
 - The break-point eta_c depends on the alpha x N interaction: a wider field of view and a higher density both push the collapse of order out to higher noise, and they do so jointly rather than independently. In the phi-vs-eta curves, wider cones (lighter lines) hold order to higher noise, and the spread between cones widens as density grows (see [fig1_curves.png](fig1_curves.png)).
-- The steepness k does not show a meaningful alpha x N interaction. Transition sharpness is governed by density alone: collapse is abrupt at low density and becomes progressively more gradual as density rises, largely regardless of field of view (see [fig2_steepness.png](fig2_steepness.png) and the interaction plot [fig3_interaction.png](fig3_interaction.png)).
-- Because sharpness tracks density and not the combination of density and vision, a higher density does not fully compensate for a narrow field of view.
+- The steepness k does not show a meaningful alpha x N interaction. Density and field of view each shape how sharply order collapses, but they do so separately. See [fig2_steepness.png](fig2_steepness.png) and [fig3_interaction.png](fig3_interaction.png).
+- Because the two factors do not interact on sharpness, a higher density does not fully compensate for a narrow field of view.
 
 The hypothesis was therefore only partly supported: the interaction shapes the location of the transition but not its sharpness.
 
@@ -91,7 +91,6 @@ Vicsek-Fov-Density/
 ├── analysis.py              # Logistic fits + two-way ANOVA -> fits.csv, console tables
 ├── plots.py                 # Generates fig1..fig4 from results.csv and fits.csv
 ├── flocking_demo.py         # Interactive Violet/pygame demo (live, keyboard-controlled)
-├── flocking.py              # Minimal Violet template
 │
 ├── results.csv              # Raw sweep output (3,960 rows: alpha, N, eta, seed, phi)
 ├── fits.csv                 # Per-curve logistic fits (alpha, N, seed, k, eta_c, max_slope, r2)
@@ -101,7 +100,7 @@ Vicsek-Fov-Density/
 ├── fig3_interaction.png     # FOV x density interaction plot for steepness
 ├── fig4_metric.png          # Worked example of the steepness metric
 │
-├── images/                  # Sprite images used by the Violet demo (triangle, green, etc.)
+├── images/                  # Sprite images for the demo, from github.com/m-rots/violet-starter-kit (not our work)
 ├── pyproject.toml           # Project metadata and dependencies
 ├── agent.jpynb
 └── uv.lock                  # Locked dependency versions
@@ -146,3 +145,19 @@ uv run flocking_demo.py
 - Only intrinsic (angular) noise was tested. The model perturbs headings directly; vectorial or position-based noise, which can change the order of the transition, was not explored.
 - The parameter ranges were narrow. Four field-of-view angles, three densities, and a single fixed combination of world size, radius, and speed cover only a small slice of the model's parameter space.
 - Hysteresis was not measured. Noise was not ramped up and down, so any path dependence or bistability around the transition (a hallmark of a discontinuous transition) is not captured.
+
+## Authors
+
+Baris Kaban, Goktug Yildirim, Murat Gundogan, Danila Popusoi
+
+## Citation
+
+```bibtex
+@article{kaban2026flocks,
+  title  = {When and How Flocks Break: Field of View and Density in the Vicsek Model},
+  author = {Kaban, Baris and Yildirim, Goktug and Gundogan, Murat and Popusoi, Danila},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://www.preprints.org/manuscript/202608.1003}
+}
+```
